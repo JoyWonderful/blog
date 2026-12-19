@@ -1,12 +1,13 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
-const blogPosts:[CollectionEntry<"blogPosts">] = 
+const posts:[CollectionEntry<"blogPosts">] = 
 (await getCollection("blogPosts", ({ data }:{data:CollectionEntry<"blogPosts">}) => {
     return import.meta.env.PROD ? data.draft!=true : true; // 生产环境就不显示草稿
 })).sort((a:any, b:any) => {
     return b.data.date.valueOf() - a.data.date.valueOf(); // 按发布时间排序
 });
-export { blogPosts };
+ // 按发布时间排序的文章列表，禁止修改；要 sort 一类的先 slice() 浅拷贝再 sort。
+export const blogPosts: readonly CollectionEntry<"blogPosts">[] = Object.freeze(posts);
 
 /* Map 的形式是 ["<tag/category>", ["<post.id 1>", "<post.id 2>", ...]]
 即 Map 的 key 是标签名或分类名，value 是该标签/分类下的所有文章。*/

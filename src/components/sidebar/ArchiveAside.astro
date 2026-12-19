@@ -2,7 +2,7 @@
 import { blogPosts } from "~/scripts/helpers/site-posts-stats";
 import config from "~/config.json";
 
-blogPosts.sort((a:any, b:any) => {
+blogPosts.slice().sort((a:any, b:any) => { // slice 浅拷贝，阻止更改原数组
     var a_date = a.data.updated ? a.data.updated.valueOf() : a.data.date.valueOf();
     var b_date = b.data.updated ? b.data.updated.valueOf() : b.data.date.valueOf();
     return b_date - a_date;
