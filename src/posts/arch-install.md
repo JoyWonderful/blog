@@ -4,7 +4,7 @@ categories: Programming
 tags:
   - Linux
   - 终端
-date: 2026-11-03 22:32:23 +08:00
+date: 2026-12-19 22:32:23 +08:00
 license: GFDL-1.3-or-later
 license_reason: | 
   文章有内容引用自 [Arch Linux Wiki](https://wiki.archlinuxcn.org/)，文章使用 GFDL 进行授权，要求使用相同许可。  
@@ -51,6 +51,13 @@ via the convenience script [35mInstallation_guide[0m.
 ```
 
 ### 调整控制台字体
+
+:::note{.success} Arch Linux 的急救
+
+要是你的 Arch Linux 坏了，也可以遵循下面类似的步骤急救。  
+引导 Live ISO 后**连接网络**、**挂载磁盘分区**，基本就可以开始急救进程了。
+
+:::
 
 一开始，字体肯定很小。终端字体在 `/usr/share/kbd/consolefonts` 下。*运行* `setfont <font>`。通常使用的字体名（或者说，*不同的 Terminus 字体大小*）有 `ter-120b`, `ter-122b`, `ter-124b`, `ter-128b`, `ter-132b`。  
 多试试，把字体调整到觉得舒服的大小。
@@ -332,7 +339,7 @@ Installation finished. No error reported.
 - *运行* `umount -R /mnt` 手动卸载分区。（这步不干也行，systemd 会自动在关机前卸载）
 - *运行* `reboot` 重启系统，不要忘记移除安装介质。（即记得把 U 盘拔了，防止又回到 Live ISO 里了）
 
-## 进一步配置系统
+## 进一步配置及美化系统
 
 :::note{.info} 虚拟机中的 SSH vsock
 
@@ -406,4 +413,70 @@ Installation finished. No error reported.
 
 :::
 
-<!--还可能写：关于“急救”的提示-->
+### 配置一些非官方用户仓库
+
+可以在 [Arch Wiki](https://wiki.archlinux.org/title/Unofficial_user_repositories) 找到一些你可能感兴趣的非官方用户仓库。
+
+例如，以下操作添加了 [archlinuxcn] 和 [andontie-aur]。
+
+- *编辑* `/etc/pacman.conf`，添加：
+  ```ini
+  [andontie-aur]
+  Server = https://aur.andontie.net/$arch
+
+  [archlinuxcn]
+  Include = /etc/pacman.d/archlinuxcn-mirrorlist
+  #Server = http://repo.archlinuxcn.org/$arch
+  ```
+- 根据需要*编辑*可能的 mirrorlist。
+- 根据需要安装密钥环及导入密钥。  
+  *安装* `archlinuxcn-keyring`；  
+  *运行* `pacman-key -r 72BF227DD76AE5BF; pacman-key --lsign-key 72BF227DD76AE5BF` 添加 [andontie-aur] 的密钥。
+- *运行* `pacman -Syu` 更新数据库及软件包。
+
+### 配置 Plymouth
+
+可以使用 Plymouth 来美化启动界面。
+
+1. 安装 `plymouth`。
+2. *编辑* `/etc/default/grub`，添加 `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"` 行。
+  *运行* `sudo grub-mkconfig -o /boot/grub/grub.cfg` 重新生成 GRUB 配置。
+3. *编辑* `/etc/mkinitcpio.conf`，将 `plymouth` 添加至钩子列表中。注意 **`systemd` 必须在 `plymouth` 之前**。  
+  *运行* `sudo mkinitcpio -P` 重新生成 initramfs 映像。
+
+*运行* `plymouth-set-default-theme -l` 获取已安装主题列表。你可以通过*编辑* `/etc/plymouth/plymouthd.conf` 更改主题。每次更改主题后都要重新生成 initramfs 映像。
+
+### 关于 Plymouth 与 GRUB 主题
+
+你可以去 [GNOME-LOOK](https://www.gnome-look.org) 查找你想要的 GRUB 或 Plymouth 主题。
+
+如果你想创建自己的主题，可以查看 [GRUB 的文档](https://www.gnu.org/software/grub/manual/grub/html_node/Theme-file-format.html#Theme-file-format)。  
+在 `/boot/grub/themes/starfield` 有一个默认主题可以作为参考。
+
+### Shell 体验优化
+
+请看 [ble.sh](https://github.com/akinomyoga/ble.sh) 项目。在不更换默认终端 Bash 的前提下，它可以提升补全、搜索的体验。配置在 Wiki 页也有详细的说明。  
+[flyline](https://github.com/HalFrgrd/flyline) 也是一个可以考虑的选择，它比 ble.sh 还更加漂亮一些。
+
+可以参考[我的配置](https://github.com/JoyWonderful/dotfiles/)。
+
+:::details Bash 的一些使用技巧
+
+在 Readline **emacs** 模式下这些快捷键是生效的。
+
+- `Tab` 可以进行自动补全。
+- `^R` 在历史记录中进行搜索。
+- 进程相关：
+  + `^Z` 可以把当前运行命令暂停并放到后台。
+  + *运行* `jobs` 查看放到后台的命令。
+  + *运行* `fg %<number>` 重新运行。
+  + *运行* `kill -9 %<number>` 结束放到后台的命令。
+- `Alt` + `.` 插入上一条命令的最后一个参数。
+- `^_` （别忘了按 `Shift`）撤销上一次编辑操作。
+- `^X` 然后 `^E` 用编辑器打开当前命令行编辑。
+
+:::
+
+## 桌面环境
+
+
