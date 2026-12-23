@@ -302,6 +302,23 @@ tex-info
 4. *运行* `EDITOR=vim visudo` 来*编辑* `/etc/sudoers`，找到 `%wheel ALL=(ALL:ALL) ALL` 并取消注释。
 5. 如果你想增强安全性，正确添加了具有管理权限的非 root 用户后，可以*运行* `passwd -l root` 禁用 root 用户，以增强安全性。
 
+:::details sudo 使用须知
+
+首次运行 `sudo`，你会得到以下提示：
+
+![sudo-tips](/images/arch-install/sudo.webp)
+
+> 我们信任您已经从系统管理员那里了解了日常注意事项。  
+> 总结起来无外乎这三点：  
+> 
+>     #1) 尊重别人的隐私。
+>     #2) 输入前要先考虑(后果和风险)。
+>     #3) 权力越大，责任越大。
+
+虽然说这主要是针对服务器场景的，但是遵循它们也是很有必要的。
+
+:::
+
 ### 安装并配置 GRUB
 
 ```ansi
@@ -413,6 +430,12 @@ Installation finished. No error reported.
 
 :::
 
+:::note{.info} 在安装桌面环境后再尝试以下操作
+
+如果你不熟悉命令行，可以考虑在[安装桌面环境](#挑选并安装一个桌面环境)后再尝试以下操作，这样会方便得多。
+
+:::
+
 ### 配置一些非官方用户仓库
 
 可以在 [Arch Wiki](https://wiki.archlinux.org/title/Unofficial_user_repositories) 找到一些你可能感兴趣的非官方用户仓库。
@@ -479,4 +502,189 @@ Installation finished. No error reported.
 
 ## 桌面环境
 
+### 挑选并安装一个桌面环境
 
+在 [Arch Wiki](https://wiki.archlinuxcn.org/wiki/Desktop_environment) 查看你想要的桌面环境。  
+要是不好做决定，[GNOME](https://www.gnome.org/zh-CN/) 和 [KDE Plasma](https://kde.org/zh-cn/plasma-desktop/) 两者的界面更加现代化。
+
+::::tabs{#de-preview}
+
+:::tab GNOME
+
+![gnome-preview](/images/arch-install/gnome-preview.webp)
+
+:::
+
+:::tab KDE Plasma
+
+![plasma-preview](/images/arch-install/kde-preview.webp)
+
+:::
+
+::::
+
+**以下均以 GNOME 为例，软件包也都是配合 GNOME 的**。
+
+*安装* `gnome` 包组。
+
+你可能还要安装：
+
+- 中文字体。推荐 `adobe-source-han-sans-cn-fonts` `adobe-source-han-serif-cn-fonts`。
+- Emoji 字体。搜索提供 `emoji-font` 的包，安一个你喜欢的。推荐 `noto-fonts-emoji`。那个 `noto-fonts-emoji-3d` 巨大，不建议使用。
+- 中文输入法。推荐 `ibus-libpinyin`。
+- `gst-plugin-pipewire` 用于录屏。
+- `power-profiles-daemon` 用于设置电源模式。
+
+::::details{@open} 不安装所有软件包
+
+截至更新日期，对包组内软件包的说明：
+
+:::details 原样输出注释版
+
+“*应用*”安不安无所谓。  
+但是“*核心*”一定要安装。  
+“*集成*”，除非你完全了解它以及特别标注，还是建议安装。
+
+```ansi
+baobab [3;32m# [1m应用[22m 磁盘占用分析器，类似于 wiztree 那样的软件[0m
+decibels [3;32m# [1m应用[22m 音频播放器，建议 flatpak 版本[0m
+epiphany [3;32m# [1m应用[22m 浏览器，不建议使用它，建议使用 Firefox[0m
+gdm [3;32m# [1;31m核心[22;32m 显示管理器，即登录界面和启动 GNOME[0m
+gnome-backgrounds [3;32m# [1;35m集成[22;32m 默认壁纸[0m
+gnome-calculator [3;32m# [1m应用[22m 计算器[0m
+gnome-calendar [3;32m# [1m应用[22m 日历[0m
+gnome-characters [3;32m# [1m应用[22m 字符，类似于 Windows 下的“字符映射表”[0m
+gnome-clocks [3;32m# [1m应用[22m 时钟[0m
+gnome-color-manager [3;32m# [1;35m集成[22;32m 色彩配置文件管理 [0m
+gnome-connections [3;32m# [1m应用[22m 连接远程桌面[0m
+gnome-console [3;32m# [1m应用[22m 终端，尽管是 Adwaita 现代风格，但你可能会考虑其他功能更丰富的终端，如 ptyxis[0m
+gnome-contacts [3;32m# [1m应用[22m 联系人[0m
+gnome-control-center [3;32m# [1;31m核心[22;32m 系统设置界面[0m
+gnome-disk-utility [3;32m# [1m应用[22m 磁盘管理[0m
+gnome-font-viewer [3;32m# [1m应用[22m 字体，你可能会考虑功能更丰富的字体管理器，如 font-manager[0m
+gnome-keyring [3;32m# [1;35m集成[22;32m 密钥储存[0m
+gnome-logs [3;32m# [1m应用[22m 日志，查看系统日志[0m
+gnome-maps [3;32m# [1m应用[22m 地图，使用 OSM，在中国大陆有概率用不了[0m
+gnome-menus [3;32m# [1;31m核心[22;32m 应用菜单规范[0m
+gnome-music [3;32m# [1m应用[22m 音乐，在 GNOME 生态圈应用里上有更好、更漂亮的平替，如 Amberol[0m
+gnome-remote-desktop [3;32m# [1;35m集成[22;32m 远程桌面服务器。[1;33m特别地[22m，这个你除非要被远程控制，否则没必要安[0m
+gnome-session [3;32m# [1;31m核心[22;32m 会话管理器[0m
+gnome-settings-daemon [3;32m# [1;31m核心[22;32m 设置守护进程[0m
+gnome-shell [3;32m# [1;31m核心[22;32m 桌面 shell，即核心用户界面[0m
+gnome-software [3;32m# [1m应用[22m 软件，在 GNOME 生态圈里有更好的平替，如 Bazaar[0m
+gnome-system-monitor [3;32m# [1m应用[22m 系统监视器，即应用管理器，有更好的平替，如 Mission Center（任务中心）[0m
+gnome-text-editor [3;32m# [1m应用[22m 文本编辑器，当作一个轻量的编辑器还是不错的[0m
+gnome-tour [3;32m# [1m应用[22m 欢迎，初次导览，没啥用[0m
+gnome-user-docs [3;32m# [1;35m集成[22;32m 用户文档，可在 Yelp（帮助）查看[0m
+gnome-user-share [3;32m# [1;35m集成[22;32m 共享，可在“设置”->“共享”开启。[1;33m特别地[22m，这个随意[0m
+gnome-weather [3;32m# [1m应用[22m 天气[0m
+grilo-plugins [3;32m# [1;35m集成[22;32m 媒体索引。[1;33m特别地[22m，这个随意，如果你想安 gnome-music 的话，它会作为一个依赖项，不用你指定[0m
+gst-thumbnailers [3;32m# [1;35m集成[22;32m 多媒体缩略图生成。[0m
+gvfs [3;32m# [1;35m集成[22;32m 通过“设置”->“在线账户”连接文件云服务，可在 nautilus 中集成；但是这玩意儿很慢，你可以去找找别的代替方案。[1;33m特别地[22m，这个随意；下面的 gvfs-* 都可按需安装；而且 gvfs 本身是被 nautilus 依赖的，不用你指定[0m
+gvfs-afc
+gvfs-dnssd
+gvfs-goa
+gvfs-gphoto2
+gvfs-mtp
+gvfs-nfs
+gvfs-onedrive
+gvfs-smb
+gvfs-wsdd
+loupe [3;32m# [1m应用[22m 图像查看器[0m
+malcontent [3;32m# [1m应用[22m & [1;35m集成[22;32m 家长控制；同时它也是 gnome-control-center 的可选依赖，用于管理应用权限 [0m
+nautilus [3;32m# [1m应用[22m & [1;35m集成[22;32m 文件（管理器）[0m
+orca [3;32m# [1m应用[22m 屏幕阅读器[0m
+papers [3;32m# [1m应用[22m 文档查看器，查看 PDF[0m
+rygel [3;32m# [1;35m集成[22;32m 音频服务器什么的，用于在 gnome-control-center 的媒体分享。[1;33m特别地[22m，这个随意[0m
+showtime [3;32m# [1m应用[22m 视频播放器[0m
+simple-scan [3;32m# [1m应用[22m 文档扫描仪[0m
+snapshot [3;32m# [1m应用[22m 照相机[0m
+sushi [3;32m# [1;35m集成[22;32m 文件预览，在 Nautilus 中按空格即可预览，上下切换。[1;33m特别地[22m，这个随意[0m
+tecla [3;32m# [1;35m集成[22;32m 键盘布局查看器。[1;33m特别地[22m，它被 gnome-control-center 依赖，不用你指定[0m
+xdg-desktop-portal-gnome [3;32m# [1;35m集成[22;32m 桌面集成门户[0m
+xdg-user-dirs-gtk [3;32m# [1;35m集成[22;32m 用户文件夹[0m
+yelp [3;32m# [1m应用[22m 帮助[0m
+```
+
+:::
+
+:::details 表格分类版（DeepSeek 辅助整理）
+
+**核心必需（移除可能导致桌面无法正常启动或严重残缺）**
+
+| 包名 | 用途 | 是否必需 |
+|---|---|---|
+| **gdm** | 显示管理器/登录界面 | 非绝对必需（可手动启动 GNOME），但绝大多数用户需要 |
+| **gnome-shell** | GNOME 桌面 Shell（核心界面） | **必需** |
+| **gnome-session** | 会话管理器 | **必需** |
+| **gnome-settings-daemon** | 设置守护进程（主题、电源、键鼠等） | **必需** |
+| **gnome-control-center** | 系统设置主界面 | 强烈建议保留 |
+| **gnome-keyring** | 密码与密钥存储 | 强烈建议保留（否则 WiFi 密码、浏览器密码等无处存） |
+| **gnome-menus** | 应用菜单规范 | **必需** |
+| **xdg-desktop-portal-gnome** | 桌面门户后端（Flatpak/沙盒应用集成） | 强烈建议保留 |
+
+**桌面集成与文件管理**（建议保留，但可替换）
+
+| 包名 | 用途 | 是否必需 |
+|---|---|---|
+| **nautilus** | 文件管理器 | 可替换（如 Dolphin），但 GNOME 集成最佳 |
+| **gvfs** 及 **gvfs-*** 系列 | 虚拟文件系统（挂载 MTP、SMB、NFS、云盘等） | `gvfs` 基础必需；各后端按需保留 |
+| **gnome-disk-utility** | 磁盘管理（分区、挂载） | 建议保留 |
+| **gnome-console** | 终端模拟器 | 可替换（如 kitty、alacritty） |
+| **gnome-text-editor** | 文本编辑器 | 可替换 |
+| **gnome-system-monitor** | 系统监视器（进程、资源） | 可替换 |
+| **gnome-logs** | 日志查看器 | 可替换（journalctl 命令行） |
+| **gnome-font-viewer** | 字体查看器 | 按需 |
+| **gnome-color-manager** | 色彩配置文件管理 | 按需（校色用户保留） |
+| **gnome-backgrounds** | 默认壁纸 | 按需（可删，自备壁纸） |
+| **gnome-user-docs** | 用户文档 | 按需（可删） |
+| **yelp** | 帮助查看器 | 按需（可删） |
+| **gnome-tour** | 初次启动引导 | 按需（可删） |
+| **xdg-user-dirs-gtk** | 用户目录（下载、文档等）GTK 集成 | 建议保留 |
+
+### GNOME 核心应用（按需安装，均可移除）
+
+| 包名 | 用途 | 是否必需 |
+|---|---|---|
+| **baobab** | 磁盘占用分析器 | 否 |
+| **decibels** | 音频播放器 | 否 |
+| **epiphany** | WebKit 内核浏览器 | 否 |
+| **gnome-calculator** | 科学计算器 | 否 |
+| **gnome-calendar** | 日历 | 否 |
+| **gnome-characters** | 字符映射表 | 否 |
+| **gnome-clocks** | 时钟/闹钟/计时器 | 否 |
+| **gnome-connections** | 远程桌面客户端 | 否 |
+| **gnome-contacts** | 联系人管理 | 否 |
+| **gnome-maps** | 地图 | 否 |
+| **gnome-music** | 音乐播放器 | 否 |
+| **gnome-weather** | 天气 | 否 |
+| **loupe** | 图片查看器 | 否 |
+| **papers** | PDF/文档查看器 | 否 |
+| **showtime** | 视频播放器 | 否 |
+| **simple-scan** | 文档扫描仪 | 否 |
+| **snapshot** | 截图/录屏 | 否 |
+| **sushi** | 文件预览器（Nautilus 预览） | 否 |
+| **tecla** | 键盘布局查看器 | 否 |
+| **gnome-software** | 软件商店 | 否（有更好的） |
+| **gnome-remote-desktop** | 远程桌面服务端 | 否 |
+| **gnome-user-share** | 用户级文件共享 | 否 |
+| **rygel** | UPnP/DLNA 媒体服务器 | 否 |
+| **malcontent** | 家长控制 | 否 |
+| **orca** | 屏幕阅读器（无障碍） | 否（无障碍需求者保留） |
+| **grilo-plugins** | 媒体索引插件（音乐/视频应用依赖） | 随 gnome-music 等按需 |
+| **gst-thumbnailers** | GStreamer 缩略图生成 | 建议保留（文件管理器缩略图） |
+
+:::
+
+如果你觉得 `gnome` 包组里的软件包不全是你想要的，可以考虑以下方法。
+
+```ansi
+[1;94m$[0m pacman -Sgq gnome > gnome.txt
+[1;94m$[0m vim gnome.txt [3;32m# 随后按照你的需求删掉/注释掉你不要的软件包名字[0m
+[1;94m$[0m sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^[[:space:]]*$/d' gnome.txt > gnome-pkg.txt [3;32m# 去掉注释项及空格[0m
+[1;94m$[0m sudo pacman -S --needed - < gnome-pkg.txt
+```
+
+::::
+
+安装完成后，*启用* `gdm.service`。如果一切完毕，*重启*。
