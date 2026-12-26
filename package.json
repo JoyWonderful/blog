@@ -24,6 +24,6 @@
     "remark-cjk-friendly-gfm-strikethrough": "^2.3.5",
     "remark-flexible-containers": "^1.5.9",
     "remark-math": "^6.0.0",
-    "sass": "^1.109.0"
+    "sass": "^2.3.0"
   }
 }
